@@ -30,3 +30,13 @@ jobs:
           name: ytlifesim-jar
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Test on a real Forge server
+        run: gradle runGameTestServer --stacktrace
+
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: logs
+          path: run/logs
+          if-no-files-found: ignore
